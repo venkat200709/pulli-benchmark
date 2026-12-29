@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
       - id: plan
-        run: python3 runner/plan.py 20 | tee -a "$GITHUB_OUTPUT"
+        run: python3 runner/plan.py 18 | tee -a "$GITHUB_OUTPUT"
 
   answer:
     needs: plan
@@ -33,7 +33,7 @@ jobs:
     timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 18
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.jobs) }}
     env:
