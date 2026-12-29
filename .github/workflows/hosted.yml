@@ -1,0 +1,35 @@
+name: Hosted
+
+on:
+  push:
+    branches: [main]
+    paths: ["hosted/*/questions.jsonl"]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: hosted
+
+permissions:
+  contents: write
+
+jobs:
+  answer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: python3 runner/hosted.py
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      - if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hosted
+          git diff --cached --quiet && exit 0
+          git commit --message "data: add hosted answers of run ${{ github.run_id }}"
+          git pull --rebase origin main
+          git push origin HEAD:main

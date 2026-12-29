@@ -9,3 +9,7 @@ This repository holds the prompts, the runner and the results of the benchmark o
 3. Pulli reads the answers, checks the Terraform in its sandbox, and asks the next questions, such as repairs, in the next batch.
 
 A question's ID is the hash of its text and settings, so an answer can never belong to a different question.
+
+## The hosted model
+
+`hosted/*/questions.jsonl` holds the questions for one larger model on a free hosted plan, in the format of that host. The workflow `Hosted` asks them one after the other, stops when the plan's limit for the day is reached, and goes on later. The key is a secret of this repository. It is not in any file, and no pull request can reach it.
