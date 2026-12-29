@@ -18,6 +18,10 @@ class DayIsOver(Exception):
     pass
 
 
+class NotTaken(Exception):
+    pass
+
+
 def call(body, key):
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "benchmark"}
     for _ in range(12):
@@ -37,7 +41,7 @@ def call(body, key):
             elif error.code >= 500:
                 time.sleep(20)
             else:
-                raise SystemExit(f"The host said {error.code}: {said}") from None
+                raise NotTaken(f"The host said {error.code}: {said}") from None
     raise DayIsOver("The host kept refusing")
 
 
@@ -69,6 +73,7 @@ def main():
     key = os.environ.get("GROQ_API_KEY", "")
     if not key:
         sys.exit("The secret GROQ_API_KEY is not there yet")
+    failed = 0
     for batch in sorted(Path("hosted").iterdir()):
         path = batch / "answers.jsonl"
         known = {item["id"] for item in lines(path)}
@@ -80,10 +85,18 @@ def main():
             except DayIsOver as error:
                 print(f"No more answers today: {error}")
                 return
+            except NotTaken as error:
+                print(batch.name, question["id"], error, flush=True)
+                failed += 1
+                if failed > 3:
+                    sys.exit("The host refuses too many questions")
+                continue
             with path.open("a") as out:
                 out.write(json.dumps(answer, sort_keys=True) + "\n")
             print(batch.name, question["id"], answer.get("eval_count", 0), "tokens", answer["seconds"], "s", flush=True)
             time.sleep(6)
+    if failed:
+        sys.exit(f"{failed} questions have no answer")
 
 
 if __name__ == "__main__":
