@@ -5,9 +5,9 @@ on:
     branches: [main]
     paths: ["batches/*/questions.jsonl"]
   workflow_dispatch:
-
-concurrency:
-  group: answer
+    inputs:
+      batch:
+        description: Name of one batch. All open ones when empty
 
 permissions:
   contents: read
@@ -22,9 +22,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          fetch-depth: 2
           persist-credentials: false
       - id: plan
-        run: python3 runner/plan.py 18 | tee -a "$GITHUB_OUTPUT"
+        env:
+          BATCH: ${{ inputs.batch }}
+        run: |
+          pushed=$(git diff --name-only HEAD^ HEAD -- batches | cut -d/ -f2 | sort -u)
+          if [ "$GITHUB_EVENT_NAME" = push ]; then names=$pushed; else names=$BATCH; fi
+          python3 runner/plan.py $names | tee -a "$GITHUB_OUTPUT"
 
   answer:
     needs: plan
@@ -79,5 +85,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add batches
           git diff --cached --quiet || git commit --message "data: add answers of run ${{ github.run_id }}"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for _ in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
