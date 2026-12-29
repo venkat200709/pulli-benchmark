@@ -38,7 +38,7 @@ def call(body, key):
                 time.sleep(wait + 1)
             elif error.code in {400, 413} and ("context" in said or "too large" in said.lower()):
                 return {"refused": said}
-            elif error.code >= 500:
+            elif error.code >= 500 or "json_validate_failed" in said:
                 time.sleep(20)
             else:
                 raise NotTaken(f"The host said {error.code}: {said}") from None
