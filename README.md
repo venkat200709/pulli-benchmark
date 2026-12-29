@@ -1,6 +1,6 @@
 # Pulli benchmark
 
-This repository holds the prompts, the runner and the results of the benchmark of Pulli, a tool that turns a request in plain English into AWS Terraform and checks it against the CIS AWS Foundations Benchmark. Pulli is the course project of N. Venkatesan and Neethivendhan.T at Chennai Institute of Technology.
+This repository holds the prompts, the runner and the results of the benchmark of Pulli, a tool that turns a request in plain English into AWS Terraform and checks it against the CIS AWS Foundations Benchmark.
 
 ## How it works
 
