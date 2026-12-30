@@ -1,0 +1,1 @@
+{"digest": "fp_af78941f80", "done_reason": "stop", "eval_count": 44, "id": "562da85fab60fd69", "machine": "Groq", "model": "openai/gpt-oss-120b", "prompt_eval_count": 337, "response": "```hcl\nresource \"aws_eip\" \"nat\" {\n}\n```", "run": "https://github.com/venkat200709/pulli-benchmark/actions/runs/52682691037", "seconds": 0.08}
