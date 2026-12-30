@@ -6,6 +6,21 @@ This repository holds the prompts, the runner and the results of the benchmark o
 
 Finished on 30 December 2026. A run passes when the Terraform plans, every CIS check that applies to it holds, and everything asked for is there. Behind each share stands its 95 % interval.
 
+### The second measurement, with Pulli 0.9.0
+
+Pulli was improved because of the first measurement, so its prompts could not judge it again. 50 public prompts were drawn by chance before that work began, and nobody read them until every answer was in.
+
+With `qwen2.5-coder:7b`, each prompt 3 times, finished on 2026-12-30, 1680 runs in [`results/qwen2.5-coder-7b-0.9.json`](results/qwen2.5-coder-7b-0.9.json):
+
+| | 50 prompts from the public IaC-Eval data set, that nobody read before Pulli was measured | 40 prompts from the public IaC-Eval data set, used to improve Pulli | 50 prompts of our own, used to improve Pulli |
+|---|---|---|---|
+| The model alone | **5 %** (0 to 12) | **10 %** (2 to 19) | **5 %** (1 to 9) |
+| The model, told to follow CIS | **2 %** (0 to 5) | **8 %** (1 to 18) | **7 %** (2 to 14) |
+| Pulli's first draft | **19 %** (9 to 31) | **26 %** (13 to 40) | **87 %** (78 to 96) |
+| What Pulli hands over | **35 %** (22 to 48) | **39 %** (25 to 53) | **99 %** (96 to 100) |
+
+### The first measurement
+
 With `qwen2.5-coder:7b`, each prompt 3 times, finished on 2026-12-29, 840 runs in [`results/qwen2.5-coder-7b.json`](results/qwen2.5-coder-7b.json):
 
 | | 20 prompts of our own, kept aside while Pulli was improved | 30 prompts of our own, used to improve Pulli | 20 prompts from the public IaC-Eval data set |
