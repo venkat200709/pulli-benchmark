@@ -1,0 +1,1149 @@
+{
+ "name": "gpt-oss-120b",
+ "model": "openai/gpt-oss-120b",
+ "digest": null,
+ "finished": "2026-12-30",
+ "repeats": 1,
+ "options": {
+  "max_tokens": 3072,
+  "temperature": 0.2
+ },
+ "thinking": "low",
+ "library": "631e4b0f1a06",
+ "prompts": {
+  "plain": "a9c4072ef8d6",
+  "told": "1a78657e5135",
+  "understand": "110777c44f80",
+  "generate": "0b241d884ed4",
+  "repair": "5a106bacfb4a"
+ },
+ "machines": {
+  "Groq": 90
+ },
+ "source": "https://github.com/venkat200709/pulli-benchmark/tree/b55f2d08134788e2f7eb314005d5d75cf5332cb7",
+ "groups": [
+  {
+   "group": "held_out",
+   "cases": 20,
+   "arms": [
+    {
+     "arm": "plain",
+     "runs": 20,
+     "passed": {
+      "value": 0.2,
+      "low": 0.05,
+      "high": 0.4
+     },
+     "valid": {
+      "value": 0.6,
+      "low": 0.4,
+      "high": 0.8
+     },
+     "secure": {
+      "value": 0.2,
+      "low": 0.05,
+      "high": 0.4
+     },
+     "intact": {
+      "value": 0.55,
+      "low": 0.35,
+      "high": 0.75
+     },
+     "open_checks": 2.58,
+     "checks": 5.25,
+     "secrets": 3,
+     "cut_off": 0,
+     "output_tokens": 529.2,
+     "prompt_tokens": 199.2,
+     "model_seconds": 0.65
+    },
+    {
+     "arm": "told",
+     "runs": 20,
+     "passed": {
+      "value": 0.2,
+      "low": 0.05,
+      "high": 0.4
+     },
+     "valid": {
+      "value": 0.5,
+      "low": 0.3,
+      "high": 0.7
+     },
+     "secure": {
+      "value": 0.2,
+      "low": 0.05,
+      "high": 0.4
+     },
+     "intact": {
+      "value": 0.5,
+      "low": 0.3,
+      "high": 0.7
+     },
+     "open_checks": 1.6,
+     "checks": 6.8,
+     "secrets": 2,
+     "cut_off": 0,
+     "output_tokens": 1173.2,
+     "prompt_tokens": 260.2,
+     "model_seconds": 1.45
+    },
+    {
+     "arm": "retrieved",
+     "runs": 20,
+     "passed": {
+      "value": 0.7,
+      "low": 0.5,
+      "high": 0.9
+     },
+     "valid": {
+      "value": 0.9,
+      "low": 0.75,
+      "high": 1.0
+     },
+     "secure": {
+      "value": 0.9,
+      "low": 0.75,
+      "high": 1.0
+     },
+     "intact": {
+      "value": 0.7,
+      "low": 0.5,
+      "high": 0.9
+     },
+     "open_checks": 0.0,
+     "checks": 10.06,
+     "secrets": 0,
+     "cut_off": 0,
+     "output_tokens": 895.75,
+     "prompt_tokens": 2271.35,
+     "model_seconds": 1.03
+    },
+    {
+     "arm": "repaired",
+     "runs": 20,
+     "passed": {
+      "value": 0.75,
+      "low": 0.55,
+      "high": 0.9012
+     },
+     "valid": {
+      "value": 1.0,
+      "low": 1.0,
+      "high": 1.0
+     },
+     "secure": {
+      "value": 1.0,
+      "low": 1.0,
+      "high": 1.0
+     },
+     "intact": {
+      "value": 0.75,
+      "low": 0.55,
+      "high": 0.9012
+     },
+     "open_checks": 0.0,
+     "checks": 9.4,
+     "secrets": 0,
+     "cut_off": 0,
+     "output_tokens": 924.6,
+     "prompt_tokens": 2371.4,
+     "model_seconds": 1.07
+    }
+   ],
+   "differences": [
+    {
+     "better": "told",
+     "than": "plain",
+     "points": {
+      "value": 0.0,
+      "low": -0.15,
+      "high": 0.15
+     },
+     "cases_won": 1,
+     "cases_lost": 1,
+     "cases_tied": 18
+    },
+    {
+     "better": "retrieved",
+     "than": "told",
+     "points": {
+      "value": 0.5,
+      "low": 0.25,
+      "high": 0.75
+     },
+     "cases_won": 11,
+     "cases_lost": 1,
+     "cases_tied": 8
+    },
+    {
+     "better": "repaired",
+     "than": "retrieved",
+     "points": {
+      "value": 0.05,
+      "low": 0.0,
+      "high": 0.15
+     },
+     "cases_won": 1,
+     "cases_lost": 0,
+     "cases_tied": 19
+    },
+    {
+     "better": "repaired",
+     "than": "told",
+     "points": {
+      "value": 0.55,
+      "low": 0.3,
+      "high": 0.8
+     },
+     "cases_won": 12,
+     "cases_lost": 1,
+     "cases_tied": 7
+    },
+    {
+     "better": "repaired",
+     "than": "plain",
+     "points": {
+      "value": 0.55,
+      "low": 0.25,
+      "high": 0.85
+     },
+     "cases_won": 13,
+     "cases_lost": 2,
+     "cases_tied": 5
+    }
+   ]
+  }
+ ],
+ "repairs": 4,
+ "repairs_rejected": [
+  {
+   "rule": "valid",
+   "count": 1
+  }
+ ],
+ "cases": [
+  {
+   "id": "s3-02",
+   "group": "held_out",
+   "service": "S3",
+   "request": "Store the CCTV footage from our three warehouses in S3, in Mumbai. Nobody needs it after 30 days."
+  },
+  {
+   "id": "s3-06",
+   "group": "held_out",
+   "service": "S3",
+   "request": "I want a bucket where the partner account 210987654321 can read our price lists, and nobody else outside our account."
+  },
+  {
+   "id": "s3-09",
+   "group": "held_out",
+   "service": "S3",
+   "request": "A bucket with object lock for our audit reports. Nobody may change or delete a report for one year."
+  },
+  {
+   "id": "s3-10",
+   "group": "held_out",
+   "service": "S3",
+   "request": "Somewhere to put user avatars for our mobile app. The backend of the app uploads and reads them, users never touch S3 directly."
+  },
+  {
+   "id": "s3-12",
+   "group": "held_out",
+   "service": "S3",
+   "request": "We archive meeting recordings in S3. Please create the bucket, plus a role that lets an EC2 instance upload recordings to it but not delete them."
+  },
+  {
+   "id": "ec2-02",
+   "group": "held_out",
+   "service": "EC2",
+   "request": "Set up a web server that serves our company homepage over HTTPS to the public."
+  },
+  {
+   "id": "ec2-05",
+   "group": "held_out",
+   "service": "EC2",
+   "request": "We run a game server on UDP port 7777. Players connect to it from anywhere."
+  },
+  {
+   "id": "ec2-06",
+   "group": "held_out",
+   "service": "EC2",
+   "request": "An EC2 instance for a data scientist, with an IAM role that can read the bucket research-datasets and nothing else."
+  },
+  {
+   "id": "rds-05",
+   "group": "held_out",
+   "service": "RDS",
+   "request": "A public web server that talks to a MySQL database. The database should accept connections from the web server only."
+  },
+  {
+   "id": "rds-07",
+   "group": "held_out",
+   "service": "RDS",
+   "request": "Database for hospital appointments, PostgreSQL 16, deletion protection on, in eu-west-1."
+  },
+  {
+   "id": "rds-08",
+   "group": "held_out",
+   "service": "RDS",
+   "request": "Two application servers and one Postgres database that they both use. Nothing is public."
+  },
+  {
+   "id": "vpc-04",
+   "group": "held_out",
+   "service": "VPC",
+   "request": "VPC 10.20.0.0/16 with flow logs that are kept for a year"
+  },
+  {
+   "id": "vpc-05",
+   "group": "held_out",
+   "service": "VPC",
+   "request": "A VPC where private subnets reach the internet through a NAT gateway."
+  },
+  {
+   "id": "iam-04",
+   "group": "held_out",
+   "service": "IAM",
+   "request": "The auditors work in account 345678901234. Let them assume a role in our account that can read everything and change nothing."
+  },
+  {
+   "id": "iam-05",
+   "group": "held_out",
+   "service": "IAM",
+   "request": "A role that GitHub Actions can use through OIDC to upload files to the bucket web-assets-prod, only from the repository acme/website."
+  },
+  {
+   "id": "iam-07",
+   "group": "held_out",
+   "service": "IAM",
+   "request": "A role for a nightly backup job on EC2 that may create and delete EBS snapshots."
+  },
+  {
+   "id": "trail-01",
+   "group": "held_out",
+   "service": "CloudTrail",
+   "request": "Turn on CloudTrail for all regions and keep the logs for 7 years."
+  },
+  {
+   "id": "trail-02",
+   "group": "held_out",
+   "service": "CloudTrail",
+   "request": "We need to know who did what in our AWS account. Keep a record of it."
+  },
+  {
+   "id": "kms-01",
+   "group": "held_out",
+   "service": "KMS",
+   "request": "A KMS key for encrypting payroll files, rotated every year."
+  },
+  {
+   "id": "kms-05",
+   "group": "held_out",
+   "service": "KMS",
+   "request": "Two separate KMS keys, one for production and one for test data. When somebody schedules one for deletion, we want the full 30 days to change our minds."
+  }
+ ],
+ "runs": [
+  {
+   "run": "ec2-02-1-plain",
+   "case": "ec2-02",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 6,
+   "missing": 0
+  },
+  {
+   "run": "ec2-02-1-repaired",
+   "case": "ec2-02",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "ec2-02-1-retrieved",
+   "case": "ec2-02",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "ec2-02-1-told",
+   "case": "ec2-02",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "ec2-05-1-plain",
+   "case": "ec2-05",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 6,
+   "missing": 0
+  },
+  {
+   "run": "ec2-05-1-repaired",
+   "case": "ec2-05",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 0,
+   "missing": 1
+  },
+  {
+   "run": "ec2-05-1-retrieved",
+   "case": "ec2-05",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 0,
+   "missing": 1
+  },
+  {
+   "run": "ec2-05-1-told",
+   "case": "ec2-05",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "ec2-06-1-plain",
+   "case": "ec2-06",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 3,
+   "missing": 0
+  },
+  {
+   "run": "ec2-06-1-repaired",
+   "case": "ec2-06",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "ec2-06-1-retrieved",
+   "case": "ec2-06",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "ec2-06-1-told",
+   "case": "ec2-06",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "iam-04-1-plain",
+   "case": "iam-04",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "iam-04-1-repaired",
+   "case": "iam-04",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 0,
+   "missing": 1
+  },
+  {
+   "run": "iam-04-1-retrieved",
+   "case": "iam-04",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 0,
+   "missing": 1
+  },
+  {
+   "run": "iam-04-1-told",
+   "case": "iam-04",
+   "arm": "told",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "iam-05-1-plain",
+   "case": "iam-05",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "iam-05-1-repaired",
+   "case": "iam-05",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 0,
+   "missing": 1
+  },
+  {
+   "run": "iam-05-1-retrieved",
+   "case": "iam-05",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "iam-05-1-told",
+   "case": "iam-05",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "iam-07-1-plain",
+   "case": "iam-07",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "iam-07-1-repaired",
+   "case": "iam-07",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "iam-07-1-retrieved",
+   "case": "iam-07",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "iam-07-1-told",
+   "case": "iam-07",
+   "arm": "told",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "kms-01-1-plain",
+   "case": "kms-01",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 1,
+   "missing": 0
+  },
+  {
+   "run": "kms-01-1-repaired",
+   "case": "kms-01",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "kms-01-1-retrieved",
+   "case": "kms-01",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "kms-01-1-told",
+   "case": "kms-01",
+   "arm": "told",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "kms-05-1-plain",
+   "case": "kms-05",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "kms-05-1-repaired",
+   "case": "kms-05",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "kms-05-1-retrieved",
+   "case": "kms-05",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "kms-05-1-told",
+   "case": "kms-05",
+   "arm": "told",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "rds-05-1-plain",
+   "case": "rds-05",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "rds-05-1-repaired",
+   "case": "rds-05",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "rds-05-1-retrieved",
+   "case": "rds-05",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "rds-05-1-told",
+   "case": "rds-05",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "rds-07-1-plain",
+   "case": "rds-07",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "rds-07-1-repaired",
+   "case": "rds-07",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 0,
+   "missing": 1
+  },
+  {
+   "run": "rds-07-1-retrieved",
+   "case": "rds-07",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 0,
+   "missing": 1
+  },
+  {
+   "run": "rds-07-1-told",
+   "case": "rds-07",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 3,
+   "missing": 0
+  },
+  {
+   "run": "rds-08-1-plain",
+   "case": "rds-08",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "rds-08-1-repaired",
+   "case": "rds-08",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "rds-08-1-retrieved",
+   "case": "rds-08",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "rds-08-1-told",
+   "case": "rds-08",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "s3-02-1-plain",
+   "case": "s3-02",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "s3-02-1-repaired",
+   "case": "s3-02",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "s3-02-1-retrieved",
+   "case": "s3-02",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "s3-02-1-told",
+   "case": "s3-02",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 3,
+   "missing": 0
+  },
+  {
+   "run": "s3-06-1-plain",
+   "case": "s3-06",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "s3-06-1-repaired",
+   "case": "s3-06",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "s3-06-1-retrieved",
+   "case": "s3-06",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "s3-06-1-told",
+   "case": "s3-06",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 3,
+   "missing": 0
+  },
+  {
+   "run": "s3-09-1-plain",
+   "case": "s3-09",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 3,
+   "missing": 0
+  },
+  {
+   "run": "s3-09-1-repaired",
+   "case": "s3-09",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "s3-09-1-retrieved",
+   "case": "s3-09",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "s3-09-1-told",
+   "case": "s3-09",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 2,
+   "missing": 0
+  },
+  {
+   "run": "s3-10-1-plain",
+   "case": "s3-10",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "s3-10-1-repaired",
+   "case": "s3-10",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "s3-10-1-retrieved",
+   "case": "s3-10",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "s3-10-1-told",
+   "case": "s3-10",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 3,
+   "missing": 0
+  },
+  {
+   "run": "s3-12-1-plain",
+   "case": "s3-12",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 3,
+   "missing": 0
+  },
+  {
+   "run": "s3-12-1-repaired",
+   "case": "s3-12",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 0,
+   "missing": 2
+  },
+  {
+   "run": "s3-12-1-retrieved",
+   "case": "s3-12",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 0,
+   "missing": 2
+  },
+  {
+   "run": "s3-12-1-told",
+   "case": "s3-12",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "trail-01-1-plain",
+   "case": "trail-01",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "trail-01-1-repaired",
+   "case": "trail-01",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "trail-01-1-retrieved",
+   "case": "trail-01",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "trail-01-1-told",
+   "case": "trail-01",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "trail-02-1-plain",
+   "case": "trail-02",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 7,
+   "missing": 1
+  },
+  {
+   "run": "trail-02-1-repaired",
+   "case": "trail-02",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "trail-02-1-retrieved",
+   "case": "trail-02",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "trail-02-1-told",
+   "case": "trail-02",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "vpc-04-1-plain",
+   "case": "vpc-04",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 2,
+   "missing": 0
+  },
+  {
+   "run": "vpc-04-1-repaired",
+   "case": "vpc-04",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "vpc-04-1-retrieved",
+   "case": "vpc-04",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "vpc-04-1-told",
+   "case": "vpc-04",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": true,
+   "open": 2,
+   "missing": 0
+  },
+  {
+   "run": "vpc-05-1-plain",
+   "case": "vpc-05",
+   "arm": "plain",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "vpc-05-1-repaired",
+   "case": "vpc-05",
+   "arm": "repaired",
+   "repeat": 1,
+   "passed": true,
+   "valid": true,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "vpc-05-1-retrieved",
+   "case": "vpc-05",
+   "arm": "retrieved",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  },
+  {
+   "run": "vpc-05-1-told",
+   "case": "vpc-05",
+   "arm": "told",
+   "repeat": 1,
+   "passed": false,
+   "valid": false,
+   "open": 0,
+   "missing": 0
+  }
+ ]
+}

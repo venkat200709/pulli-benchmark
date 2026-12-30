@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
     paths: ["hosted/*/questions.jsonl"]
-  schedule:
-    - cron: "17 * * * *"
   workflow_dispatch:
 
 concurrency:
