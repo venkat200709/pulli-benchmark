@@ -33,7 +33,7 @@ With `openai/gpt-oss-120b`, asked to think only a little, each prompt once, fini
 | Pulli's first draft | **70 %** (50 to 90) |
 | Pulli after its repairs | **75 %** (55 to 90) |
 
-The judge knows the controls that Pulli checks, and no others. The prompts of our own come from the people and the model that build Pulli, so the public IaC-Eval prompts are there as well (CC BY 4.0). `batches/016-more-room` is an extra check: answers that ran into the length limit, asked again with twice the room.
+The judge knows the controls that Pulli checks, and no others. The prompts of our own come from the people and the model that build Pulli, so the public prompts of [IaC-Eval](https://huggingface.co/datasets/autoiac-project/iac-eval) are there as well (CC BY 4.0, used as they are). `batches/016-more-room` is an extra check: answers that ran into the length limit, asked again with twice the room.
 
 ## How it works
 
