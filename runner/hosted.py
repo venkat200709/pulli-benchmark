@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -30,7 +31,7 @@ def call(body, key):
             with urllib.request.urlopen(request, timeout=300) as response:
                 return json.load(response)
         except urllib.error.HTTPError as error:
-            said = error.read().decode(errors="replace")[:300]
+            said = re.sub(r"\borg_\w+", "ours", error.read().decode(errors="replace"))[:300]
             if error.code == 429:
                 wait = float(error.headers.get("retry-after") or 30)
                 if wait > LONGEST_WAIT:
