@@ -79,7 +79,7 @@ def gather(home):
 
 def plan(path):
     asked = json.loads(path.read_text())
-    jobs = [{"half": half, "shard": at, "of": count} for half, count in asked["halves"].items() for at in range(count)]
+    jobs = [{"half": half, "shard": at, "of": count} for half, count in asked["halves"].items() for at in asked.get("shards", range(count))]
     print(f"jobs={json.dumps(jobs)}\npulli={asked['pulli']}\nname={asked['name']}")
 
 
