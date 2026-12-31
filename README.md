@@ -56,7 +56,7 @@ The judge knows the controls that Pulli checks, and no others. The prompts of ou
 2. The workflow `Answer` splits them over GitHub's runners, asks the model with Ollama on the processor, and writes `answers.jsonl` beside them. Each answer names the model's digest, the machine, the tokens, the seconds and the workflow run that made it.
 3. Pulli reads the answers, checks the Terraform in its sandbox, and asks the next questions, such as repairs, in the next batch.
 
-The second measurement did all of this on the runners. `whole.json` names the commit of Pulli and into how many parts the prompts are split. The workflow `Whole` builds Pulli's sandbox from that commit, and each part asks the model, plans and checks, until no question is open. The questions and answers are kept in `batches` like all others, the judged runs in `whole`.
+The second measurement did all of this on the runners. `whole.json` names the commit of Pulli, into how many parts the prompts are split, and one group of prompts if not all are meant. The workflow `Whole` builds Pulli's sandbox from that commit, and each part asks the model, plans and checks, until no question is open. The questions and answers are kept in `batches` like all others, the judged runs in `whole`.
 
 A question's ID is the hash of its text and settings, so an answer can never belong to a different question.
 

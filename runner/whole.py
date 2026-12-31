@@ -12,10 +12,10 @@ HERE = Path(__file__).resolve().parents[1]
 ROUNDS = 16
 
 
-def prompts(pulli):
-    code = "from pulli.benchmark.cases import cases\nfrom pathlib import Path\n"
-    code += "print('\\n'.join(case.id for case in cases(Path('../../benchmark'))))"
-    said = subprocess.run(["uv", "run", "--locked", "python", "-c", code], cwd=pulli, check=True, capture_output=True, text=True)
+def prompts(pulli, group):
+    code = "import sys\nfrom pulli.benchmark.cases import cases\nfrom pathlib import Path\n"
+    code += "print('\\n'.join(case.id for case in cases(Path('../../benchmark')) if case.group in sys.argv[1:] or not sys.argv[1:]))"
+    said = subprocess.run(["uv", "run", "--locked", "python", "-c", code, *([group] if group else [])], cwd=pulli, check=True, capture_output=True, text=True)
     return sorted(said.stdout.split(), key=lambda name: hashlib.sha256(name.encode()).hexdigest())
 
 
@@ -26,12 +26,13 @@ def main():
     parser.add_argument("--shard", type=int, required=True)
     parser.add_argument("--of", type=int, required=True)
     parser.add_argument("--name", required=True)
+    parser.add_argument("--group", default="")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--minutes", type=float, default=320)
     given = parser.parse_args()
     pulli, out, started = given.pulli.resolve() / "apps/api", given.out.resolve(), time.monotonic()
     work, batches = out / "work", HERE / "batches"
-    mine = prompts(pulli)[given.shard :: given.of]
+    mine = prompts(pulli, given.group)[given.shard :: given.of]
     print(f"{len(mine)} prompts", flush=True)
     for number in range(1, ROUNDS + 1):
         batch = f"{given.name}-{given.half}-{number:02}-{given.shard:02}"
@@ -52,7 +53,7 @@ def main():
         shutil.move(out / "part.jsonl", batches / batch / "answers.jsonl")
         shutil.copytree(batches / batch, out / "batches" / batch)
     for place in work.glob("*/records"):
-        with tarfile.open(out / f"{place.parent.name}.{given.half}-{given.shard:02}.tar.gz", "w:gz") as kept:
+        with tarfile.open(out / f"{given.name}.{place.parent.name}.{given.half}-{given.shard:02}.tar.gz", "w:gz") as kept:
             kept.add(place, arcname="records")
             if (place.parent / "journals").exists():
                 kept.add(place.parent / "journals", arcname="journals")
@@ -80,7 +81,7 @@ def gather(home):
 def plan(path):
     asked = json.loads(path.read_text())
     jobs = [{"half": half, "shard": at, "of": count} for half, count in asked["halves"].items() for at in asked.get("shards", range(count))]
-    print(f"jobs={json.dumps(jobs)}\npulli={asked['pulli']}\nname={asked['name']}")
+    print(f"jobs={json.dumps(jobs)}\npulli={asked['pulli']}\nname={asked['name']}\ngroup={asked.get('group', '')}")
 
 
 if __name__ == "__main__":
